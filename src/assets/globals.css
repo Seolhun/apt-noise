@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./base.css";
+
+/*
+ * Soeum — Dark-only theme with green primary.
+ * Overrides base.css :root defaults.
+ */
+:root {
+  --background: oklch(0.116 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.182 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.182 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.623 0.169 149.18);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.27 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.27 0 0);
+  --muted-foreground: oklch(0.716 0 0);
+  --accent: oklch(0.27 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.636 0.208 25.38);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.27 0 0);
+  --input: oklch(0.27 0 0);
+  --ring: oklch(0.623 0.169 149.18);
+  --radius: 0.75rem;
+
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  padding-top: var(--safe-area-top);
+  padding-bottom: calc(3rem + var(--safe-area-bottom));
+}
+
+@keyframes pulse-recording {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@utility animate-pulse-recording {
+  animation: pulse-recording 1.5s ease-in-out infinite;
+}
+
+/* driver.js dark theme overrides */
+.driver-popover {
+  background-color: oklch(0.204 0 0) !important;
+  color: oklch(0.985 0 0) !important;
+  border: 1px solid oklch(0.321 0 0) !important;
+  border-radius: 1rem !important;
+}
+
+.driver-popover-title {
+  color: oklch(0.985 0 0) !important;
+  font-size: 1rem !important;
+}
+
+.driver-popover-description {
+  color: oklch(0.753 0 0) !important;
+  font-size: 0.875rem !important;
+}
+
+.driver-popover-progress-text {
+  color: oklch(0.555 0 0) !important;
+}
+
+.driver-popover-next-btn,
+.driver-popover-prev-btn {
+  background-color: oklch(0.623 0.169 149.18) !important;
+  color: oklch(0.985 0 0) !important;
+  border: none !important;
+  border-radius: 0.5rem !important;
+  text-shadow: none !important;
+}
+
+.driver-popover-prev-btn {
+  background-color: oklch(0.321 0 0) !important;
+}
+
+.driver-popover-close-btn {
+  color: oklch(0.655 0 0) !important;
+}

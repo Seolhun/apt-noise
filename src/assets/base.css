@@ -1,0 +1,659 @@
+/*
+ * Firstage Design System — Base Theme (Tailwind v4 CSS-first SSOT)
+ *
+ * Usage in app globals.css:
+ *   @import "tailwindcss";
+ *   @import "tw-animate-css";
+ *   @import "@seolhun/firstage-ui-tailwind/base.css";
+ *
+ * This file is the single source of truth for:
+ *   - Tailwind plugins (typography)
+ *   - Shared monorepo @source directives (packages/ui, packages/components)
+ *   - Dark mode variant
+ *   - Design tokens (@theme)
+ *   - Shared keyframes/animations
+ *
+ * Apps only declare:
+ *   - App-specific @source (apps/features, apps/shared — workspace packages)
+ *   - Brand :root overrides
+ *   - App-specific keyframes (e.g., travels: petal-*, homepage: blob)
+ */
+
+/* ── Shared @source — monorepo packages ───────────────────── *
+ * node_modules symlinks are gitignored, so Tailwind v4 needs
+ * explicit paths to scan workspace packages.
+ */
+@source "../../ui/src";
+@source "../../components/src";
+
+/* ── Dark mode variant (shared) ───────────────────────────── */
+@custom-variant dark (&.dark, [data-theme="dark"] &);
+
+/* ══════════════════════════════════════════════════════════════
+   1. Static Design Tokens (@theme)
+   Generate utility classes with fixed compile-time values.
+   ══════════════════════════════════════════════════════════════ */
+@theme {
+  /* ── Breakpoints (mobile-first, additive) ───────────────── */
+  --breakpoint-xs: 480px;
+  --breakpoint-3xl: 1920px;
+  --breakpoint-4xl: 2560px;
+
+  /* ── Font Family ────────────────────────────────────────── */
+  --font-ko: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-en: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-ja: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Meiryo', sans-serif;
+
+  /* ── Font Size Scale (mobile-first) ─────────────────────── *
+   * Replaces Tailwind defaults with optimized line-height + letter-spacing.
+   * Font-weight is intentionally NOT included — apply explicitly (font-semibold etc.)
+   */
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-xs--letter-spacing: 0.01em;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.5;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.3;
+  --text-2xl--letter-spacing: -0.020em;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 1.3;
+  --text-3xl--letter-spacing: -0.025em;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 1.25;
+  --text-4xl--letter-spacing: -0.025em;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1.2;
+  --text-5xl--letter-spacing: -0.030em;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1.15;
+  --text-6xl--letter-spacing: -0.030em;
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: 1.1;
+  --text-7xl--letter-spacing: -0.035em;
+  --text-8xl: 6rem;
+  --text-8xl--line-height: 1.05;
+  --text-8xl--letter-spacing: -0.040em;
+  --text-9xl: 8rem;
+  --text-9xl--line-height: 1.05;
+  --text-9xl--letter-spacing: -0.045em;
+
+  /* ── Letter Spacing (additive) ──────────────────────────── */
+  --tracking-tighter-xl: -0.04em;
+  --tracking-tighter-2xl: -0.06em;
+
+  /* ── Border Radius (additive) ───────────────────────────── */
+  --radius-3xl: 1rem;
+  --radius-4xl: 1.25rem;
+
+  /* ── Shadows — soft, premium (mobile-first: barely visible) */
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.03);
+  --shadow-soft-lg: 0 20px 40px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 0 20px rgba(0, 0, 0, 0.03);
+  --shadow-glass: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+
+  /* ── Easing Functions ───────────────────────────────────── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-fluid: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Animations ─────────────────────────────────────────── */
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-carousel-progress: carousel-progress var(--carousel-progress-duration, 5s) linear forwards;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-wave: wave 7s linear infinite;
+  --animate-wave-fast: wave 5s linear infinite;
+  --animate-wave-slow: wave 11s linear infinite;
+  --animate-wave-slower: wave 15s linear infinite;
+  --animate-shimmer: shimmer 2s ease-in-out infinite;
+
+  /* ── Aspect Ratios (additive) ───────────────────────────── */
+  --aspect-16-9: 16 / 9;
+  --aspect-21-9: 21 / 9;
+  --aspect-4-3: 4 / 3;
+  --aspect-3-2: 3 / 2;
+  --aspect-2-1: 2 / 1;
+  --aspect-3-1: 3 / 1;
+  --aspect-5-4: 5 / 4;
+  --aspect-6-1: 6 / 1;
+  --aspect-9-16: 9 / 16;
+  --aspect-3-4: 3 / 4;
+  --aspect-2-3: 2 / 3;
+  --aspect-4-5: 4 / 5;
+  --aspect-1-2: 1 / 2;
+
+  /* ── Width tokens (screen-based, additive) ──────────────── */
+  --width-screen-xs: 480px;
+  --width-screen-sm: 640px;
+  --width-screen-md: 768px;
+  --width-screen-lg: 1024px;
+  --width-screen-xl: 1280px;
+  --width-screen-2xl: 1536px;
+  --width-screen-3xl: 1920px;
+  --width-screen-4xl: 2560px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   2. Dynamic Color Tokens (@theme inline)
+   CSS var references — resolve at runtime for dark mode.
+   ══════════════════════════════════════════════════════════════ */
+@theme inline {
+  /* ── Container ──────────────────────────────────────────── */
+  --container-2cols: 40rem;
+  --container-3cols: 64rem;
+
+  /* ── Border Radius (base-relative) ──────────────────────── */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* ── Core semantic colors ───────────────────────────────── */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* ── Intent colors ──────────────────────────────────────── */
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-informative: var(--informative);
+  --color-informative-foreground: var(--informative-foreground);
+  --color-positive: var(--positive);
+  --color-positive-foreground: var(--positive-foreground);
+  --color-cautionary: var(--cautionary);
+  --color-cautionary-foreground: var(--cautionary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  /* ── Chart colors ───────────────────────────────────────── */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  --color-chart-9: var(--chart-9);
+  --color-chart-10: var(--chart-10);
+
+  /* ── Sidebar ────────────────────────────────────────────── */
+  --color-sidebar: var(--sidebar-background);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* ── Common ─────────────────────────────────────────────── */
+  --color-color-white: var(--color-white);
+  --color-color-black: var(--color-black);
+
+  /* ── Brand (static hex OK in inline) ────────────────────── */
+  --color-brand-naver: #03C75A;
+  --color-brand-kakao: #FEE500;
+  --color-brand-google: #4285F4;
+  --color-brand-bmc: #FFDD00;
+
+  /* ── Code block ─────────────────────────────────────────── */
+  --color-code: #1e1e1e;
+  --color-code-foreground: #f8fafc;
+
+  /* ── Shadows (travel — CSS var references) ──────────────── */
+  --shadow-travel-xs: var(--shadow-xs);
+  --shadow-travel-sm: var(--shadow-sm);
+  --shadow-travel-md: var(--shadow-md);
+  --shadow-travel-lg: var(--shadow-lg);
+  --shadow-travel-xl: var(--shadow-xl);
+  --shadow-travel-hover: var(--shadow-hover);
+
+  /* ── Layout width ───────────────────────────────────────── */
+  --width-sidebar-expanded: var(--layout-sidebar-expanded);
+  --width-sidebar-collapsed: var(--layout-sidebar-collapsed);
+  --width-sidebar-hidden: var(--layout-sidebar-hidden);
+
+  /* ── Layout spacing ─────────────────────────────────────── */
+  --spacing-sidebar-expanded: var(--layout-sidebar-expanded);
+  --spacing-sidebar-collapsed: var(--layout-sidebar-collapsed);
+  --spacing-sidebar-hidden: var(--layout-sidebar-hidden);
+
+  /* ── Scrollbar colors ───────────────────────────────────── */
+  --color-scrollbar-track: var(--scrollbar-track);
+  --color-scrollbar-thumb: var(--scrollbar-thumb);
+  --color-scrollbar-thumb-hover: var(--scrollbar-thumb-hover);
+  --color-scrollbar-thumb-active: var(--scrollbar-thumb-active);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3. Default :root values
+   Sensible defaults — apps override in their globals.css.
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* System Colors — aligned to travels (latest canonical) */
+  --background: oklch(0.993 0 0);
+  --foreground: oklch(0.206 0.039 265.55);
+  --card: oklch(0.993 0 0);
+  --card-foreground: oklch(0.206 0.039 265.55);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.206 0.039 265.55);
+  --border: oklch(0.885 0.006 68);
+  --input: oklch(0.91 0.008 67.73);
+  --ring: color-mix(in oklch, oklch(0.206 0.039 265.55) 20%, transparent);
+  --radius: 0.75rem;
+
+  /* Intent Colors */
+  --muted: oklch(0.955 0.004 78.3);
+  --muted-foreground: oklch(0.50 0.018 57.92);
+  --accent: oklch(0.956 0.008 14.95);
+  --accent-foreground: oklch(0.499 0.193 27.02);
+  --primary: oklch(0.685 0.204 22.48);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.631 0.226 25.29);
+  --secondary-foreground: oklch(0.985 0 0);
+  --tertiary: oklch(0.555 0 0);
+  --tertiary-foreground: oklch(0.985 0 0);
+  --informative: oklch(0.708 0.159 239.26);
+  --informative-foreground: oklch(0.985 0 0);
+  --positive: oklch(0.623 0.169 149.18);
+  --positive-foreground: oklch(0.985 0 0);
+  --cautionary: oklch(0.707 0.186 48.13);
+  --cautionary-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.636 0.208 25.38);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  /* Chart */
+  --chart-1: oklch(0.623 0.195 255);
+  --chart-2: oklch(0.795 0.160 84);
+  --chart-3: oklch(0.715 0.120 150);
+  --chart-4: oklch(0.640 0.210 10);
+  --chart-5: oklch(0.580 0.200 300);
+  --chart-6: oklch(0.700 0.110 175);
+  --chart-7: oklch(0.680 0.165 55);
+  --chart-8: oklch(0.630 0.200 350);
+  --chart-9: oklch(0.660 0.090 230);
+  --chart-10: oklch(0.650 0.200 30);
+
+  /* Sidebar */
+  --sidebar-background: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.35 0.015 265);
+  --sidebar-primary: oklch(0.21 0.015 265);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.967 0.005 265);
+  --sidebar-accent-foreground: oklch(0.21 0.015 265);
+  --sidebar-border: oklch(0.928 0.006 260);
+  --sidebar-ring: oklch(0.623 0.195 255);
+
+  /* Common */
+  --color-white: oklch(1 0 0);
+  --color-black: oklch(0 0 0);
+
+  /* Shadow System — warm-tinted, layered (aligned to travels) */
+  --shadow-color: oklch(0.327 0.017 67.17);
+  --shadow-xs:
+    0 1px 2px color-mix(in oklch, var(--shadow-color) 4%, transparent);
+  --shadow-sm:
+    0 1px 3px color-mix(in oklch, var(--shadow-color) 4%, transparent),
+    0 4px 12px color-mix(in oklch, var(--shadow-color) 3%, transparent);
+  --shadow-md:
+    0 2px 4px -1px color-mix(in oklch, var(--shadow-color) 5%, transparent),
+    0 8px 24px -4px color-mix(in oklch, var(--shadow-color) 4%, transparent);
+  --shadow-lg:
+    0 4px 6px -2px color-mix(in oklch, var(--shadow-color) 5%, transparent),
+    0 16px 40px -8px color-mix(in oklch, var(--shadow-color) 5%, transparent);
+  --shadow-xl:
+    0 8px 10px -4px color-mix(in oklch, var(--shadow-color) 6%, transparent),
+    0 24px 56px -12px color-mix(in oklch, var(--shadow-color) 6%, transparent);
+  --shadow-hover:
+    0 4px 8px -2px color-mix(in oklch, var(--shadow-color) 6%, transparent),
+    0 20px 48px -8px color-mix(in oklch, var(--shadow-color) 8%, transparent);
+
+  /* Layout */
+  --layout-sidebar-expanded: 300px;
+  --layout-sidebar-collapsed: 64px;
+  --layout-sidebar-hidden: 0px;
+
+  /* Scrollbar */
+  --scrollbar-track: oklch(0.951 0.008 241.77);
+  --scrollbar-thumb: oklch(0.919 0.006 244.94);
+  --scrollbar-thumb-hover: color-mix(in oklch, oklch(0.566 0.018 57.92) 15%, transparent);
+  --scrollbar-thumb-active: color-mix(in oklch, oklch(0.566 0.018 57.92) 25%, transparent);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3b. Dark Theme Defaults — Apple/Tesla Space Gray
+   Apps override where they need different dark values.
+   ══════════════════════════════════════════════════════════════ */
+.dark,
+[data-theme="dark"] {
+  --background: oklch(0.182 0 0);
+  --foreground: oklch(0.947 0 0);
+  --card: oklch(0.216 0 0);
+  --card-foreground: oklch(0.947 0 0);
+  --popover: oklch(0.238 0 0);
+  --popover-foreground: oklch(0.947 0 0);
+  --border: oklch(0.301 0 0);
+  --input: oklch(0.321 0 0);
+  --ring: color-mix(in oklch, oklch(0.418 0 0) 30%, transparent);
+
+  --muted: oklch(0.259 0 0);
+  --muted-foreground: oklch(0.641 0 0);
+  --primary: oklch(0.736 0.162 19.83);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.676 0.191 21.91);
+  --secondary-foreground: oklch(0.182 0 0);
+  --accent: oklch(0.305 0.031 16.81);
+  --accent-foreground: oklch(0.806 0.072 16.56);
+  --tertiary: oklch(0.641 0 0);
+  --tertiary-foreground: oklch(0.182 0 0);
+  --informative: oklch(0.753 0.141 233.81);
+  --informative-foreground: oklch(0.182 0 0);
+  --positive: oklch(0.735 0.201 148.97);
+  --positive-foreground: oklch(0.182 0 0);
+  --cautionary: oklch(0.741 0.164 52.17);
+  --cautionary-foreground: oklch(0.182 0 0);
+  --destructive: oklch(0.667 0.167 22.7);
+  --destructive-foreground: oklch(0.182 0 0);
+
+  --shadow-color: oklch(0 0 0);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   4. Base Layer — global resets + defaults
+   ══════════════════════════════════════════════════════════════ */
+@layer base {
+  /* Box sizing */
+  *,
+  *::after,
+  *::before {
+    box-sizing: border-box;
+  }
+
+  /* Border color default — replaces border plugin */
+  *,
+  *::before,
+  *::after {
+    border-color: var(--border);
+  }
+
+  /* Color scheme (Safari native form controls) */
+  html {
+    color-scheme: light;
+  }
+  html.dark,
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  /* Language-specific font families */
+  html[lang="ko"],
+  html[lang="ko"] body {
+    font-family: var(--font-ko);
+  }
+  html[lang="en"],
+  html[lang="en"] body {
+    font-family: var(--font-en);
+  }
+  html[lang="ja"],
+  html[lang="ja"] body {
+    font-family: var(--font-ja);
+    font-weight: 500;
+  }
+
+  /* ── Scrollbar — 3-layer strategy ───────────────────────── *
+   * 1. scrollbar-width + scrollbar-color (Firefox, Chrome 121+)
+   * 2. ::-webkit-scrollbar (Chrome, Safari, Edge)
+   */
+
+  /* Layer 1: Standard scrollbar */
+  html,
+  body,
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  /* Layer 2: Webkit scrollbar — light */
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  html::-webkit-scrollbar-track,
+  body::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-track {
+    border-radius: 3px;
+    background: var(--scrollbar-track);
+  }
+  html::-webkit-scrollbar-thumb,
+  body::-webkit-scrollbar-thumb,
+  *::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background: var(--scrollbar-thumb);
+  }
+  html::-webkit-scrollbar-thumb:hover,
+  body::-webkit-scrollbar-thumb:hover,
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+  html::-webkit-scrollbar-thumb:active,
+  body::-webkit-scrollbar-thumb:active,
+  *::-webkit-scrollbar-thumb:active {
+    background: var(--scrollbar-thumb-active);
+  }
+
+  /* ── Focus styles — refined, premium ────────────────────── */
+  :focus-visible {
+    outline: 1.5px solid color-mix(in oklch, var(--primary) 30%, transparent);
+    outline-offset: 2px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+  [role="region"][tabindex="0"]:focus-visible {
+    outline: 1.5px solid color-mix(in oklch, var(--primary) 20%, transparent);
+    outline-offset: -2px;
+    border-radius: calc(var(--radius) - 2px);
+  }
+  .overflow-y-auto:focus-visible,
+  .overflow-x-auto:focus-visible,
+  .overflow-auto:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* ── Reduced motion ─────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   5. Keyframes
+   ══════════════════════════════════════════════════════════════ */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+@keyframes carousel-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes wave {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   6. Custom Utilities
+   ══════════════════════════════════════════════════════════════ */
+
+/* Safe area utilities — iOS notch + home indicator */
+@utility pb-safe {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+@utility pt-safe {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+@utility pl-safe {
+  padding-left: max(1rem, env(safe-area-inset-left));
+}
+@utility pr-safe {
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+@utility pb-safe-0 {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility pt-safe-0 {
+  padding-top: env(safe-area-inset-top);
+}
+@utility mb-safe {
+  margin-bottom: env(safe-area-inset-bottom);
+}
+@utility mt-safe {
+  margin-top: env(safe-area-inset-top);
+}
+
+/* Animation delay utilities */
+@utility animation-delay-0 {
+  animation-delay: 0ms;
+}
+@utility animation-delay-150 {
+  animation-delay: 150ms;
+}
+@utility animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+/* Grid column extensions */
+@utility grid-cols-16 {
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+}
+@utility grid-cols-20 {
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+}
+@utility grid-cols-24 {
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+}
+
+/* ══════════════════════════════════════════════════════════════
+   7. Scrollbar Utilities
+   ══════════════════════════════════════════════════════════════ */
+@utility scrollbar {
+  scrollbar-width: thin;
+}
+
+@utility scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    border-radius: 2px;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 2px;
+  }
+}
+
+@utility scrollbar-subtle {
+  scrollbar-width: thin;
+  &::-webkit-scrollbar {
+    width: 2px;
+    height: 2px;
+  }
+  &::-webkit-scrollbar-track {
+    border-radius: 1px;
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 1px;
+  }
+}
+
+@utility scrollbar-medium {
+  scrollbar-width: auto;
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    border-radius: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+  }
+}
+
+@utility scrollbar-thick {
+  scrollbar-width: auto;
+  &::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  &::-webkit-scrollbar-track {
+    border-radius: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 6px;
+  }
+}
+
+/* ── Layout Variants ──────────────────────────────────────── */
+@custom-variant layout-expanded (.layout-expanded &);
+@custom-variant layout-collapsed (.layout-collapsed &);
+@custom-variant layout-hidden (.layout-hidden &);
