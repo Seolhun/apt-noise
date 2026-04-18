@@ -1,7 +1,7 @@
 'use client';
 
 import { FolderOpen, RotateCcw } from 'lucide-react';
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import { useSoeumSettings } from '~/shared/stores';
 import { Button } from '~/shared/ui/button';
@@ -54,7 +54,11 @@ export function SoeumSettingsPanel({ isMonitoring, currentDb }: SoeumSettingsPan
     }
   }, [setSaveDirHandle]);
 
-  const supportsDirectoryPicker = typeof window !== 'undefined' && 'showDirectoryPicker' in window;
+  const [supportsDirectoryPicker, setSupportsDirectoryPicker] = useState(false);
+
+  useEffect(() => {
+    setSupportsDirectoryPicker('showDirectoryPicker' in window);
+  }, []);
 
   return (
     <div className="rounded-2xl bg-card p-4 border border-border overflow-hidden">
